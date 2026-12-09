@@ -27,7 +27,100 @@
 </header>
 
   <main>
-    <!-- le contenu propre à la page -->
+  <main>
+  <nav aria-label="Fil d’Ariane">
+    <ol>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="animaux.html" aria-current="page">Les animaux</a></li>
+    </ol>
+  </nav>
+
+  <h1>Les animaux à l’adoption</h1>
+  <p>Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
+
+  <form action="animaux.html" method="get">
+    <fieldset>
+      <legend>Filtrer les animaux</legend>
+
+      <label for="espece">Espèce</label>
+      <select id="espece" name="espece">
+        <option value="tous">Toutes</option>
+        <option value="chiens">Chiens</option>
+        <option value="chats">Chats</option>
+        <option value="lapins">Lapins</option>
+      </select>
+
+      <label for="age">Âge</label>
+      <select id="age" name="age">
+        <option value="tous">Tous</option>
+        <option value="jeune">Jeune</option>
+        <option value="adulte">Adulte</option>
+        <option value="senior">Senior</option>
+      </select>
+
+      <button type="submit">Filtrer</button>
+    </fieldset>
+  </form>
+
+  <p>6 animaux à l’adoption</p>
+
+  <ul>
+    <li>
+      <article>
+        <img src="medias/item-1-gaia.jpg" alt="Gaïa, une chienne croisée berger au regard doux" width="1920" height="1280" loading="lazy">
+        <p>Chienne</p>
+        <h2><a href="gaia.html">Gaïa</a></h2>
+        <p>Femelle · 4 ans</p>
+        <p>Au refuge depuis <time datetime="2026-09">septembre 2026</time></p>
+      </article>
+    </li>
+    <li>
+      <article>
+        <img src="medias/item-2-tic.jpg" alt="Tic, un jeune chat tigré" width="1280" height="1920" loading="lazy">
+        <p>Chat</p>
+        <h2>Tic</h2>
+        <p>Mâle · 8 mois</p>
+        <p>Au refuge depuis <time datetime="2026-11">novembre 2026</time></p>
+      </article>
+    </li>
+    <li>
+      <article>
+        <img src="medias/item-3-biscotte.jpg" alt="Biscotte, une lapine rousse dans l’herbe" width="1920" height="1280" loading="lazy">
+        <p>Lapine</p>
+        <h2>Biscotte</h2>
+        <p>Femelle · 2 ans</p>
+        <p>Au refuge depuis <time datetime="2026-10">octobre 2026</time></p>
+      </article>
+    </li>
+    <li>
+      <article>
+        <img src="medias/item-4-hector.jpg" alt="Hector, un vieux chien au museau gris" width="1920" height="1280" loading="lazy">
+        <p>Chien</p>
+        <h2><a href="hector.html">Hector</a></h2>
+        <p>Mâle · 10 ans</p>
+        <p>Au refuge depuis <time datetime="2026-05">mai 2026</time></p>
+      </article>
+    </li>
+    <li>
+      <article>
+        <img src="medias/item-5-plume.jpg" alt="Plume, une chatte tricolore écaille de tortue" width="1920" height="1253" loading="lazy">
+        <p>Chatte</p>
+        <h2>Plume</h2>
+        <p>Femelle · 6 ans</p>
+        <p>Au refuge depuis <time datetime="2026-07">juillet 2026</time></p>
+      </article>
+    </li>
+    <li>
+      <article>
+        <img src="medias/item-6-rocky.jpg" alt="Rocky, un jeune chien en train de jouer" width="1920" height="1281" loading="lazy">
+        <p>Chien</p>
+        <h2>Rocky</h2>
+        <p>Mâle · 1 an</p>
+        <p>Au refuge depuis <time datetime="2026-12">décembre 2026</time></p>
+      </article>
+    </li>
+  </ul>
+</main>
   </main>
 <footer>
   <p>Les Grands Prés</p>
