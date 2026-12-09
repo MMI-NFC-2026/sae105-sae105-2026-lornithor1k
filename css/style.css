@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Les Grands Prés — feuille de style unique
+   Du général au particulier : 1. Variables · 2. Bases · 3. Blocs · 4. Utilitaires
+   ========================================================================== */
+
+
+/* 1. Variables — relevées dans Figma
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs de la charte */
+  --violet: #6a2bd9;
+  --violet-nuit: #1f1a33;
+  --gris-violet: #554e66;
+  --creme: #fffaf2;
+  --peche: #ffead6;
+  --jaune: #ffd166;
+  --violet-sombre: #2a1e5c;
+  --sable: #f0d6bd;
+
+  /* Rôles : les blocs utilisent ceux-là, jamais les couleurs directement */
+  --texte: var(--violet-nuit);
+  --texte-secondaire: var(--gris-violet);
+  --texte-inverse: var(--creme);
+  --accent: var(--violet);
+  --mise-en-avant: var(--jaune);
+  --surface: var(--creme);
+  --surface-alterne: var(--peche);
+  --surface-sombre: var(--violet-sombre);
+  --bordure: var(--sable);
+
+  /* Tailles de texte (Figma : 14 · 17 · 21 · 27 · 33 · 42 px) */
+  --texte-xs: 0.875rem;
+  --texte-s: 1.0625rem;
+  --texte-m: 1.3125rem;
+  --texte-l: 1.6875rem;
+  --texte-xl: 2.0625rem;
+  --texte-2xl: 2.625rem;
+
+  /* Échelle d'espacement (Figma : 4 · 8 · 12 · 16 · 24 · 32 · 48 px) */
+  --espace-2xs: 0.25rem;
+  --espace-xs: 0.5rem;
+  --espace-s: 0.75rem;
+  --espace-m: 1rem;
+  --espace-l: 1.5rem;
+  --espace-xl: 2rem;
+  --espace-2xl: 3rem;
+
+  /* Arrondis */
+  --rayon-carte: 24px;
+  --rayon-pilule: 999px;
+
+  --gouttiere: 24px; /* en px exprès : elle n'a pas à grandir avec le texte */
+  --cible: 44px;     /* cible tactile minimale */
+}
+
+
+/* 2. Bases
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/lexend-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Grandstander";
+  src: url("../fonts/grandstander-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Lexend", system-ui, sans-serif;
+  font-size: var(--texte-s);
+  line-height: 1.55;
+  color: var(--texte);
+  background-color: var(--surface);
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espace-m);
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: var(--texte-2xl);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: var(--texte-xl);
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: var(--texte-m);
+  line-height: 1.25;
+}
+
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0 0 var(--espace-m);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Le contenu ne touche pas les bords (TP 4) */
+header,
+footer,
+main > * {
+  padding-inline: var(--gouttiere);
+}
