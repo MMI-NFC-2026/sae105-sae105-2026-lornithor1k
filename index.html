@@ -8,23 +8,28 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-  <a href="index.html">
-    <img src="medias/logo.svg" alt="Les Grands Prés — accueil" width="48" height="48">
-  </a>
+  <header class="entete">
+    <a class="entete__logo" href="index.html">
+      <img src="medias/logo.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </a>
 
-  <button type="button" popovertarget="menu">Menu</button>
+    <button class="entete__burger" type="button" popovertarget="menu">
+      <img src="medias/icone-menu.svg" alt="Menu" width="24" height="24">
+    </button>
 
-  <nav id="menu" popover aria-label="Menu principal">
-    <button type="button" popovertarget="menu" popovertargetaction="hide">Fermer</button>
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-</header>
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu" popovertargetaction="hide">
+        <img src="medias/icone-fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
   <div>
