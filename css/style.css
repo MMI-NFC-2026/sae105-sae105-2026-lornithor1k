@@ -16,7 +16,6 @@
   --jaune: #ffd166;
   --violet-sombre: #2a1e5c;
   --sable: #f0d6bd;
-
   /* Rôles : les blocs utilisent ceux-là, jamais les couleurs directement */
   --texte: var(--violet-nuit);
   --texte-secondaire: var(--gris-violet);
@@ -27,6 +26,8 @@
   --surface-alterne: var(--peche);
   --surface-sombre: var(--violet-sombre);
   --bordure: var(--sable);
+  --bordure-sur-sombre: #f5ede333; /* filet clair, transparent, sur fond sombre */
+  --bordure-champ: var(--gris-violet); /* contour des champs : 7,5:1, au-dessus des 3:1 demandés */
 
   /* Tailles de texte (Figma : 14 · 17 · 21 · 27 · 33 · 42 px) */
   --texte-xs: 0.875rem;
@@ -48,9 +49,13 @@
   /* Arrondis */
   --rayon-carte: 24px;
   --rayon-pilule: 999px;
+  --rayon-champ: 12px;
 
   --gouttiere: 24px; /* en px exprès : elle n'a pas à grandir avec le texte */
   --cible: 44px;     /* cible tactile minimale */
+   /* Durées des animations (TP 5) */
+  --duree: 300ms;           /* couleur, opacité */
+  --duree-mouvement: 300ms; /* transform */
 }
 
 
@@ -140,3 +145,722 @@ footer,
 main > * {
   padding-inline: var(--gouttiere);
 }
+
+/* Focus bien visible au clavier, partout */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Moins de mouvement si l'utilisateur l'a demandé :
+   seule la durée des transform passe à 0 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
+}
+/* 3. Blocs
+   -------------------------------------------------------------------------- */
+
+/* --- En-tête ------------------------------------------------------------ */
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  min-height: var(--cible);
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--texte-m);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.entete__burger,
+.menu__fermer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* --- Menu (popover plein écran) ----------------------------------------- */
+.menu {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: var(--espace-l) var(--gouttiere);
+  background-color: var(--surface);
+  color: var(--texte);
+  opacity: 0;
+  transition: opacity var(--duree),
+              overlay var(--duree) allow-discrete,
+              display var(--duree) allow-discrete;
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  opacity: 1;
+}
+
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* La page ne défile plus tant que le menu est ouvert */
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+.menu__fermer {
+  align-self: flex-end;
+  transition: transform var(--duree-mouvement);
+}
+
+.menu:popover-open .menu__fermer {
+  transform: rotate(90deg);
+}
+
+@starting-style {
+  .menu:popover-open .menu__fermer {
+    transform: none;
+  }
+}
+
+.menu__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__liste a {
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--texte-xl);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.menu__liste a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* --- Pied de page ------------------------------------------------------- */
+.pied {
+  padding-block: var(--espace-2xl) var(--espace-xl);
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+.pied a {
+  color: var(--texte-inverse);
+}
+
+/* Sur fond sombre, le contour violet ne se voit pas : on passe au jaune */
+.pied :focus-visible {
+  outline-color: var(--mise-en-avant);
+}
+
+.pied__nom {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  margin-bottom: var(--espace-l);
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--texte-l);
+}
+
+.pied__sous-titre {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.pied__texte {
+  margin-bottom: var(--espace-xs);
+}
+
+.pied__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-xs);
+}
+
+.pied__nav {
+  margin-bottom: var(--espace-m);
+  padding-top: var(--espace-m);
+  border-top: 1px solid var(--bordure-sur-sombre);
+}
+
+.pied__liens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied__liens a {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
+  text-decoration: none;
+}
+
+.pied__liens a:hover {
+  text-decoration: underline;
+}
+
+.pied__copyright {
+  margin-bottom: 0;
+  font-size: var(--texte-xs);
+  color: var(--mise-en-avant);
+}
+
+/* --- Sections : le rythme vertical de toutes les pages ------------------- */
+.section {
+  padding-block: var(--espace-2xl);
+}
+
+/* Variante : fond pêche, pour alterner les sections de l'accueil */
+.section--alterne {
+  background-color: var(--surface-alterne);
+}
+
+/* --- Fil d'Ariane ------------------------------------------------------- */
+.ariane {
+  padding-block: var(--espace-m);
+  font-size: var(--texte-xs);
+}
+
+.ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Les « / » entre les liens viennent du CSS, pas du HTML */
+.ariane__liste li + li::before {
+  content: "/";
+  margin-right: var(--espace-xs);
+  color: var(--texte-secondaire);
+}
+
+.ariane__liste a {
+  color: var(--texte-secondaire);
+}
+
+.ariane__liste a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* --- Chapô (le paragraphe sous chaque h1) ------------------------------- */
+.chapo {
+  margin-bottom: var(--espace-l);
+  font-size: var(--texte-m);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* --- Étiquette jaune (« Chienne », « Refuge animalier »…) ---------------- */
+.etiquette {
+  display: inline-block;
+  margin-bottom: var(--espace-s);
+  padding: var(--espace-2xs) var(--espace-s);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--mise-en-avant);
+  font-size: var(--texte-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texte);
+}
+
+/* Posée directement dans le main (fiches) : elle garde la gouttière */
+main > .etiquette {
+  margin-left: var(--gouttiere);
+}
+
+/* --- Bouton (un lien ou un vrai bouton) --------------------------------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--cible);
+  padding: var(--espace-s) var(--espace-l);
+  border: 2px solid var(--accent);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--accent);
+  font-family: inherit;
+  font-size: var(--texte-s);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texte-inverse);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duree),
+              border-color var(--duree),
+              color var(--duree),
+              transform var(--duree-mouvement);
+}
+
+/* La flèche : une icône SVG colorée avec la couleur du texte (currentColor) */
+.bouton::after {
+  content: "";
+  flex-shrink: 0;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask-image: url("../medias/icone-fleche.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  transition: transform var(--duree-mouvement);
+}
+
+.bouton:hover {
+  border-color: var(--texte);
+  background-color: var(--texte);
+}
+
+.bouton:hover::after {
+  transform: translateX(var(--espace-2xs));
+}
+
+.bouton:active {
+  transform: scale(0.97);
+}
+
+/* Variante : contour, pour le bouton secondaire de l'accueil */
+.bouton--contour {
+  border-color: var(--texte);
+  background-color: transparent;
+  color: var(--texte);
+}
+
+.bouton--contour:hover {
+  color: var(--texte-inverse);
+}
+
+/* --- Accroche de l'accueil ---------------------------------------------- */
+.accroche {
+  padding-block: var(--espace-xl) var(--espace-2xl);
+}
+
+.accroche__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+
+/* --- Liste de cartes ---------------------------------------------------- */
+.cartes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+  margin: 0 0 var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+/* Posée directement dans le main (page Les animaux) : elle garde la gouttière */
+main > .cartes {
+  padding-inline: var(--gouttiere);
+}
+
+/* --- Carte animal — DÉFI : inclinée, elle se redresse au survol ---------- */
+.carte {
+  overflow: hidden;
+  padding-bottom: var(--espace-m);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background-color: var(--surface);
+  transform: rotate(-1.5deg);
+  transition: transform var(--duree-mouvement);
+}
+
+/* Une carte sur deux penche de l'autre côté */
+.cartes > li:nth-child(even) .carte {
+  transform: rotate(1.5deg);
+}
+
+/* Survol à la souris OU focus au clavier sur le lien : la carte se redresse */
+.cartes > li .carte:hover,
+.cartes > li .carte:focus-within {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.carte__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--espace-m);
+}
+
+/* Tout ce qui n'est pas l'image reçoit une marge sur les côtés */
+.carte > :not(.carte__image) {
+  margin-inline: var(--espace-m);
+}
+
+.carte__titre {
+  margin-bottom: var(--espace-xs);
+  font-size: var(--texte-m);
+}
+
+.carte__titre a {
+  color: var(--texte);
+}
+
+.carte__titre a:hover {
+  color: var(--accent);
+}
+
+/* Pas de flex ici : la date (<time>) deviendrait un élément à part, avec un trou */
+.carte__info {
+  margin-bottom: var(--espace-2xs);
+  font-size: var(--texte-xs);
+  color: var(--texte-secondaire);
+}
+
+/* Les petites icônes devant les infos */
+.carte__info::before {
+  content: "";
+  display: inline-block;
+  margin-right: var(--espace-xs);
+  vertical-align: -0.125em;
+  width: 1rem;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask-image: url("../medias/icone-info.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.carte__info--arrivee::before {
+  mask-image: url("../medias/icone-calendrier.svg");
+}
+
+/* --- Étapes — DÉFI : numérotées par counter() --------------------------- */
+.etapes__liste {
+  counter-reset: etape;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapes__etape {
+  counter-increment: etape;
+  position: relative;
+  padding-left: calc(var(--cible) + var(--espace-m));
+}
+
+.etapes__etape::before {
+  content: counter(etape);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible);
+  aspect-ratio: 1;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--mise-en-avant);
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--texte-l);
+  color: var(--accent);
+  transform: rotate(-8deg);
+}
+
+.etapes__etape h3 {
+  margin-bottom: var(--espace-xs);
+}
+
+.etapes__etape p {
+  margin-bottom: 0;
+  color: var(--texte-secondaire);
+}
+
+/* --- Témoignage et citation (fond sombre) ------------------------------- */
+.temoignage {
+  margin: 0;
+  padding-block: var(--espace-2xl);
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+.temoignage__citation {
+  margin: 0 0 var(--espace-m);
+  font-family: "Grandstander", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--texte-l);
+  line-height: 1.2;
+}
+
+.temoignage__citation p {
+  margin: 0;
+}
+
+.temoignage__auteur {
+  font-weight: 700;
+  color: var(--mise-en-avant);
+}
+
+/* --- Illustration : grande photo ou vidéo avec sa légende --------------- */
+.illustration {
+  margin-bottom: var(--espace-l);
+}
+
+.illustration img,
+.illustration video {
+  display: block;
+  width: 100%;
+  border-radius: var(--rayon-carte);
+}
+
+.illustration figcaption {
+  padding-top: var(--espace-xs);
+  font-size: var(--texte-xs);
+  color: var(--texte-secondaire);
+}
+
+/* --- Infos pratiques (dl) ----------------------------------------------- */
+.infos {
+  padding: var(--espace-l);
+  border-radius: var(--rayon-carte);
+  background-color: var(--surface-alterne);
+}
+
+.infos dt {
+  font-size: var(--texte-xs);
+  font-weight: 700;
+  color: var(--texte-secondaire);
+}
+
+.infos dd {
+  margin: 0 0 var(--espace-m);
+}
+
+.infos dd:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Liste à coches ----------------------------------------------------- */
+.coches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coches li {
+  display: flex;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-s);
+}
+
+.coches li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  background-color: var(--accent);
+  mask-image: url("../medias/icone-coche.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+/* --- Galerie (deux photos côte à côte) ---------------------------------- */
+.galerie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.galerie h2 {
+  flex-basis: 100%;
+}
+
+.galerie__image {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.galerie__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+
+/* --- Équipe ------------------------------------------------------------- */
+.equipe {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipe li {
+  margin-bottom: var(--espace-l);
+}
+
+.equipe h3 {
+  margin-bottom: 0;
+}
+
+.equipe p {
+  margin: 0;
+  font-size: var(--texte-xs);
+  color: var(--texte-secondaire);
+}
+
+/* --- Partenaires -------------------------------------------------------- */
+.partenaires {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partenaires li {
+  display: flex;
+  flex: 1 1 40%;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: var(--espace-s);
+  border-radius: var(--rayon-champ);
+  background-color: var(--surface-alterne);
+  font-size: var(--texte-xs);
+  text-align: center;
+}
+
+/* --- Formulaires (contact et filtres) ----------------------------------- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  margin-bottom: var(--espace-xl);
+}
+
+/* Les libellés en gras, sauf celui de la case à cocher */
+.formulaire label:not(.formulaire__case) {
+  font-size: var(--texte-xs);
+  font-weight: 700;
+}
+
+.formulaire input:not([type="checkbox"]),
+.formulaire select,
+.formulaire textarea {
+  width: 100%;
+  min-height: var(--cible);
+  margin-bottom: var(--espace-m);
+  padding: var(--espace-s);
+  border: 2px solid var(--bordure-champ);
+  border-radius: var(--rayon-champ);
+  background-color: var(--surface);
+  font: inherit;
+  color: var(--texte);
+  transition: border-color var(--duree);
+}
+
+.formulaire input:not([type="checkbox"]):hover,
+.formulaire select:hover,
+.formulaire textarea:hover {
+  border-color: var(--accent);
+}
+
+.formulaire__aide {
+  margin: 0 0 var(--espace-m);
+  font-size: var(--texte-xs);
+  color: var(--texte-secondaire);
+}
+
+/* Le champ juste avant le texte d'aide n'a pas besoin de sa marge */
+.formulaire input:has(+ .formulaire__aide) {
+  margin-bottom: var(--espace-2xs);
+}
+
+.formulaire__case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+  font-weight: 400;
+}
+
+.formulaire__case input {
+  flex-shrink: 0;
+  width: var(--espace-l);
+  aspect-ratio: 1;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.formulaire .bouton {
+  align-self: flex-start;
+}
+
+/* Variante : les filtres de la page Les animaux, dans un encart */
+.formulaire__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  margin: 0;
+  padding: var(--espace-m);
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background-color: var(--surface-alterne);
+}
+
+.formulaire__legende {
+  float: left; /* astuce : la légende redevient un élément comme les autres */
+  margin-bottom: var(--espace-s);
+  font-weight: 700;
+}
+
+/* --- Compteur de résultats ---------------------------------------------- */
+.compteur {
+  font-weight: 700;
+}
+
+
+/* 4. Utilitaires
+   -------------------------------------------------------------------------- */
+/* Aucun pour l'instant : tout passe par les blocs. */

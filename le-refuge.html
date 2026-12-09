@@ -32,37 +32,37 @@
   </header>
 
   <main>
-  <nav aria-label="Fil d’Ariane">
-    <ol>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="le-refuge.html" aria-current="page">Le refuge</a></li>
     </ol>
   </nav>
 
   <h1>Le refuge</h1>
-  <p>Créé en 1998 par une poignée d’habitants, le refuge des Grands Prés accueille chaque année près de 300 animaux abandonnés ou trouvés. Une association de 40 bénévoles et 3 salariés.</p>
+  <p class="chapo">Créé en 1998 par une poignée d’habitants, le refuge des Grands Prés accueille chaque année près de 300 animaux abandonnés ou trouvés. Une association de 40 bénévoles et 3 salariés.</p>
 
-  <figure>
+  <figure class="illustration">
     <video src="medias/refuge.mp4" poster="medias/refuge-poster.jpg" controls muted preload="none" width="1920" height="1080"></video>
     <figcaption>Une journée au refuge (1 min 45) : des bénévoles promènent les chiens, nourrissent les animaux et jouent avec eux dans le pré.</figcaption>
   </figure>
 
-  <section>
+  <section class="section">
     <h2>Notre histoire</h2>
     <p>Tout a commencé dans une ancienne ferme de Bavans, avec dix enclos montés à la main et un vieux tracteur. Le refuge n’avait alors ni salarié ni subvention : seulement des habitants qui ne supportaient plus de voir des chiens attachés au bord de la route.</p>
     <p>Aujourd’hui, le refuge compte une chatterie, quarante boxes chauffés et un pré de deux hectares. Il travaille avec quatre cliniques vétérinaires de l’agglomération et ne pratique aucune euthanasie de convenance.</p>
   </section>
 
-  <figure>
-    <blockquote>
+  <figure class="temoignage">
+    <blockquote class="temoignage__citation">
       <p>« Un refuge qui marche bien, c’est un refuge qui se vide. »</p>
     </blockquote>
-    <figcaption>Jean-Marc Faivre, président</figcaption>
+    <figcaption class="temoignage__auteur">Jean-Marc Faivre, président</figcaption>
   </figure>
 
-  <section>
+  <section class="section">
     <h2>L’équipe</h2>
-    <ul>
+    <ul class="equipe">
       <li>
         <h3>Jean-Marc Faivre</h3>
         <p>Président</p>
@@ -78,9 +78,9 @@
     </ul>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Nos partenaires</h2>
-    <ul>
+    <ul class="partenaires">
       <li><img src="medias/partenaire-tilleuls.svg" alt="Clinique vétérinaire des Tilleuls" width="160" height="80" loading="lazy"></li>
       <li><img src="medias/partenaire-croquettes.svg" alt="Croquettes &amp; Cie" width="160" height="80" loading="lazy"></li>
       <li><img src="medias/partenaire-pharmacie.svg" alt="Pharmacie du Pont" width="160" height="80" loading="lazy"></li>
@@ -89,22 +89,31 @@
   </section>
 </main>
 
-  <footer>
-  <p>Les Grands Prés</p>
-  <p>Refuge animalier</p>
-  <p>2 chemin des Grands Prés, 25550 Bavans</p>
-  <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-  <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-  <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-  <nav aria-label="Liens du pied de page">
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p>© 2027 Les Grands Prés — association loi 1901</p>
-</footer>
+  <footer class="pied">
+    <p class="pied__nom">
+      <img src="medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
 </body>
 </html>

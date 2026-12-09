@@ -32,26 +32,26 @@
   </header>
 
   <main>
-  <nav aria-label="Fil d’Ariane">
-    <ol>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="animaux.html">Les animaux</a></li>
       <li><a href="gaia.html" aria-current="page">Gaïa</a></li>
     </ol>
   </nav>
 
-  <p>Chienne</p>
+  <p class="etiquette">Chienne</p>
   <h1>Gaïa</h1>
-  <p>Une croisée berger de quatre ans, douce et un peu timide au premier abord. Il lui faut deux rencontres pour vous adopter ; après, elle ne vous quitte plus.</p>
+  <p class="chapo">Une croisée berger de quatre ans, douce et un peu timide au premier abord. Il lui faut deux rencontres pour vous adopter ; après, elle ne vous quitte plus.</p>
 
-  <figure>
+  <figure class="illustration">
     <img src="medias/item-1-gaia.avif" alt="Gaïa, une chienne croisée berger au regard doux" width="800" height="533">
     <figcaption>Gaïa adore les longues balades dans le pré du refuge.</figcaption>
   </figure>
 
-  <section>
+  <section class="section">
     <h2>Infos pratiques</h2>
-    <dl>
+    <dl class="infos">
       <dt>Espèce</dt>
       <dd>chien, croisée berger</dd>
       <dt>Âge</dt>
@@ -63,12 +63,12 @@
       <dt>Frais d’adoption</dt>
       <dd>250 €</dd>
     </dl>
-    <p><a href="contact.html">Demander à rencontrer Gaïa</a></p>
+    <p><a class="bouton" href="contact.html">Demander à rencontrer Gaïa</a></p>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Ce qu’il faut savoir</h2>
-    <ul>
+    <ul class="coches">
       <li>Elle marche bien en laisse et connaît les ordres de base</li>
       <li>Elle aime la compagnie et supporte mal de rester seule toute la journée</li>
       <li>Elle a besoin d’un jardin, ou de vraies balades chaque jour</li>
@@ -76,53 +76,62 @@
     </ul>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Son foyer idéal</h2>
     <p>Une famille calme, présente une bonne partie de la journée, sans chat. Des enfants ? Oui, s’ils ont plus de six ans et respectent son rythme.</p>
   </section>
 
-  <section>
+  <section class="section galerie">
     <h2>En images</h2>
-    <figure>
+    <figure class="galerie__image">
       <img src="medias/fiche-1-galerie-1.avif" alt="Deux chiens derrière un portail, les pattes posées sur la grille" width="800" height="519" loading="lazy">
     </figure>
-    <figure>
+    <figure class="galerie__image">
       <img src="medias/fiche-1-galerie-2.avif" alt="Un chiot qui regarde depuis l’entrée de sa niche" width="800" height="603" loading="lazy">
     </figure>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Un autre compagnon ?</h2>
-    <ul>
+    <ul class="cartes">
       <li>
-        <article>
-          <img src="medias/item-4-hector.avif" alt="Hector, un vieux chien au museau gris" width="800" height="533" loading="lazy">
-          <p>Chien</p>
-          <h3><a href="hector.html">Hector</a></h3>
-          <p>Mâle · 10 ans</p>
-          <p>Au refuge depuis <time datetime="2026-05">mai 2026</time></p>
+        <article class="carte">
+          <img class="carte__image" src="medias/item-4-hector.avif" alt="Hector, un vieux chien au museau gris" width="800" height="533" loading="lazy">
+          <p class="etiquette">Chien</p>
+          <h3 class="carte__titre"><a href="hector.html">Hector</a></h3>
+          <p class="carte__info carte__info--profil">Mâle · 10 ans</p>
+          <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-05">mai 2026</time></p>
         </article>
       </li>
     </ul>
   </section>
 </main>
 
-  <footer>
-  <p>Les Grands Prés</p>
-  <p>Refuge animalier</p>
-  <p>2 chemin des Grands Prés, 25550 Bavans</p>
-  <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-  <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-  <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-  <nav aria-label="Liens du pied de page">
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p>© 2027 Les Grands Prés — association loi 1901</p>
-</footer>
+  <footer class="pied">
+    <p class="pied__nom">
+      <img src="medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
 </body>
 </html>

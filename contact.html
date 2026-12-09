@@ -32,23 +32,23 @@
   </header>
 
   <main>
-  <nav aria-label="Fil d’Ariane">
-    <ol>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="contact.html" aria-current="page">Contact</a></li>
     </ol>
   </nav>
 
   <h1>Contact</h1>
-  <p>Une question sur un animal, une adoption, un don ? Écrivez-nous : nous répondons sous 48 heures. Pour un animal trouvé, appelez-nous directement.</p>
+  <p class="chapo">Une question sur un animal, une adoption, un don ? Écrivez-nous : nous répondons sous 48 heures. Pour un animal trouvé, appelez-nous directement.</p>
 
-  <form method="post">
+  <form class="formulaire" method="post">
     <label for="nom">Nom</label>
     <input type="text" id="nom" name="nom" autocomplete="name" required>
 
     <label for="courriel">Courriel</label>
     <input type="email" id="courriel" name="courriel" autocomplete="email" required aria-describedby="aide-courriel">
-    <p id="aide-courriel">Pour vous répondre — jamais transmis.</p>
+    <p class="formulaire__aide" id="aide-courriel">Pour vous répondre — jamais transmis.</p>
 
     <label for="telephone">Téléphone (facultatif)</label>
     <input type="tel" id="telephone" name="telephone" autocomplete="tel">
@@ -65,41 +65,52 @@
     <label for="message">Message</label>
     <textarea id="message" name="message" rows="6" required></textarea>
 
-    <input type="checkbox" id="consentement" name="consentement" required>
-    <label for="consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+    <label class="formulaire__case" for="consentement">
+      <input type="checkbox" id="consentement" name="consentement" required>
+      J’accepte que mes données servent uniquement à traiter ma demande.
+    </label>
 
-    <button type="submit">Envoyer le message</button>
+    <button class="bouton" type="submit">Envoyer le message</button>
   </form>
 
-  <section>
+  <section class="section">
     <h2>Nous trouver</h2>
     <p>2 chemin des Grands Prés, 25550 Bavans</p>
     <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
     <p><a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
     <p><a href="tel:+33353010022">03 53 01 00 22</a></p>
-    <figure>
+    <figure class="illustration">
       <img src="medias/plan-acces.webp" alt="Plan d’accès au refuge, chemin des Grands Prés à Bavans" width="800" height="600" loading="lazy">
       <figcaption><a href="https://www.openstreetmap.org/search?query=Bavans">Voir le plan sur OpenStreetMap</a></figcaption>
     </figure>
   </section>
 </main>
 
-<footer>
-  <p>Les Grands Prés</p>
-  <p>Refuge animalier</p>
-  <p>2 chemin des Grands Prés, 25550 Bavans</p>
-  <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-  <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-  <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-  <nav aria-label="Liens du pied de page">
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p>© 2027 Les Grands Prés — association loi 1901</p>
-</footer>
+<footer class="pied">
+    <p class="pied__nom">
+      <img src="medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
 </body>
 </html>

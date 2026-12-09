@@ -32,8 +32,8 @@
   </header>
 
   <main>
-  <nav aria-label="Fil d’Ariane">
-    <ol>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="mentions-legales.html" aria-current="page">Mentions légales</a></li>
     </ol>
@@ -41,22 +41,22 @@
 
   <h1>Mentions légales</h1>
 
-  <section>
+  <section class="section">
     <h2>Éditeur du site</h2>
     <p>Association Les Grands Prés, loi 1901, 2 chemin des Grands Prés, 25550 Bavans. Directeur de la publication : Jean-Marc Faivre.</p>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Hébergement</h2>
     <p>[À compléter : l’hébergeur réel de votre site, son adresse.]</p>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Données personnelles</h2>
     <p>Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>.</p>
   </section>
 
-  <section>
+  <section class="section">
     <h2>Crédits</h2>
     <p>Site réalisé par Simon Granger, étudiant en BUT MMI, dans le cadre d’une SAÉ — client fictif.</p>
     <p>Photographies, toutes publiées sur <a href="https://unsplash.com/">Unsplash</a> :</p>
@@ -75,22 +75,31 @@
   </section>
 </main>
 
-  <footer>
-  <p>Les Grands Prés</p>
-  <p>Refuge animalier</p>
-  <p>2 chemin des Grands Prés, 25550 Bavans</p>
-  <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-  <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-  <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-  <nav aria-label="Liens du pied de page">
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p>© 2027 Les Grands Prés — association loi 1901</p>
-</footer>
+  <footer class="pied">
+    <p class="pied__nom">
+      <img src="medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
 </body>
 </html>

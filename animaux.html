@@ -32,19 +32,19 @@
   </header>
 
   <main>
-  <nav aria-label="Fil d’Ariane">
-    <ol>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
       <li><a href="index.html">Accueil</a></li>
       <li><a href="animaux.html" aria-current="page">Les animaux</a></li>
     </ol>
   </nav>
 
   <h1>Les animaux à l’adoption</h1>
-  <p>Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
+  <p class="chapo">Tous nos animaux sont identifiés, vaccinés et, à partir de six mois, stérilisés. Les frais d’adoption couvrent une partie de ces soins.</p>
 
-  <form action="animaux.html" method="get">
-    <fieldset>
-      <legend>Filtrer les animaux</legend>
+  <form class="formulaire formulaire--filtres" action="animaux.html" method="get">
+    <fieldset class="formulaire__groupe">
+      <legend class="formulaire__legende">Filtrer les animaux</legend>
 
       <label for="espece">Espèce</label>
       <select id="espece" name="espece">
@@ -62,85 +62,94 @@
         <option value="senior">Senior</option>
       </select>
 
-      <button type="submit">Filtrer</button>
+      <button class="bouton" type="submit">Filtrer</button>
     </fieldset>
   </form>
 
-  <p>6 animaux à l’adoption</p>
+  <p class="compteur">6 animaux à l’adoption</p>
 
-  <ul>
+  <ul class="cartes">
     <li>
-      <article>
-        <img src="medias/item-1-gaia.avif" alt="Gaïa, une chienne croisée berger au regard doux" width="800" height="533" loading="lazy">
-        <p>Chienne</p>
-        <h2><a href="gaia.html">Gaïa</a></h2>
-        <p>Femelle · 4 ans</p>
-        <p>Au refuge depuis <time datetime="2026-09">septembre 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-1-gaia.avif" alt="Gaïa, une chienne croisée berger au regard doux" width="800" height="533" loading="lazy">
+        <p class="etiquette">Chienne</p>
+        <h2 class="carte__titre"><a href="gaia.html">Gaïa</a></h2>
+        <p class="carte__info carte__info--profil">Femelle · 4 ans</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-09">septembre 2026</time></p>
       </article>
     </li>
     <li>
-      <article>
-        <img src="medias/item-2-tic.avif" alt="Tic, un jeune chat tigré dressé contre la porte de sa cage" width="533" height="800" loading="lazy">
-        <p>Chat</p>
-        <h2>Tic</h2>
-        <p>Mâle · 8 mois</p>
-        <p>Au refuge depuis <time datetime="2026-11">novembre 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-2-tic.avif" alt="Tic, un jeune chat tigré dressé contre la porte de sa cage" width="533" height="800" loading="lazy">
+        <p class="etiquette">Chat</p>
+        <h2 class="carte__titre">Tic</h2>
+        <p class="carte__info carte__info--profil">Mâle · 8 mois</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-11">novembre 2026</time></p>
       </article>
     </li>
     <li>
-      <article>
-        <img src="medias/item-3-biscotte.avif" alt="Biscotte, une lapine rousse dans un abri en bois" width="800" height="533" loading="lazy">
-        <p>Lapine</p>
-        <h2>Biscotte</h2>
-        <p>Femelle · 2 ans</p>
-        <p>Au refuge depuis <time datetime="2026-10">octobre 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-3-biscotte.avif" alt="Biscotte, une lapine rousse dans un abri en bois" width="800" height="533" loading="lazy">
+        <p class="etiquette">Lapine</p>
+        <h2 class="carte__titre">Biscotte</h2>
+        <p class="carte__info carte__info--profil">Femelle · 2 ans</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-10">octobre 2026</time></p>
       </article>
     </li>
     <li>
-      <article>
-        <img src="medias/item-4-hector.avif" alt="Hector, un vieux chien au museau gris" width="800" height="533" loading="lazy">
-        <p>Chien</p>
-        <h2><a href="hector.html">Hector</a></h2>
-        <p>Mâle · 10 ans</p>
-        <p>Au refuge depuis <time datetime="2026-05">mai 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-4-hector.avif" alt="Hector, un vieux chien au museau gris" width="800" height="533" loading="lazy">
+        <p class="etiquette">Chien</p>
+        <h2 class="carte__titre"><a href="hector.html">Hector</a></h2>
+        <p class="carte__info carte__info--profil">Mâle · 10 ans</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-05">mai 2026</time></p>
       </article>
     </li>
     <li>
-      <article>
-        <img src="medias/item-5-plume.avif" alt="Plume, une chatte tricolore derrière des barreaux" width="800" height="522" loading="lazy">
-        <p>Chatte</p>
-        <h2>Plume</h2>
-        <p>Femelle · 6 ans</p>
-        <p>Au refuge depuis <time datetime="2026-07">juillet 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-5-plume.avif" alt="Plume, une chatte tricolore derrière des barreaux" width="800" height="522" loading="lazy">
+        <p class="etiquette">Chatte</p>
+        <h2 class="carte__titre">Plume</h2>
+        <p class="carte__info carte__info--profil">Femelle · 6 ans</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-07">juillet 2026</time></p>
       </article>
     </li>
     <li>
-      <article>
-        <img src="medias/item-6-rocky.avif" alt="Rocky, un jeune chien joyeux, la langue pendante" width="800" height="534" loading="lazy">
-        <p>Chien</p>
-        <h2>Rocky</h2>
-        <p>Mâle · 1 an</p>
-        <p>Au refuge depuis <time datetime="2026-12">décembre 2026</time></p>
+      <article class="carte">
+        <img class="carte__image" src="medias/item-6-rocky.avif" alt="Rocky, un jeune chien joyeux, la langue pendante" width="800" height="534" loading="lazy">
+        <p class="etiquette">Chien</p>
+        <h2 class="carte__titre">Rocky</h2>
+        <p class="carte__info carte__info--profil">Mâle · 1 an</p>
+        <p class="carte__info carte__info--arrivee">Au refuge depuis <time datetime="2026-12">décembre 2026</time></p>
       </article>
     </li>
   </ul>
 </main>
-<footer>
-  <p>Les Grands Prés</p>
-  <p>Refuge animalier</p>
-  <p>2 chemin des Grands Prés, 25550 Bavans</p>
-  <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
-  <p>Courriel : <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
-  <p>Téléphone : <a href="tel:+33353010022">03 53 01 00 22</a></p>
-  <nav aria-label="Liens du pied de page">
-    <ul>
-      <li><a href="animaux.html">Les animaux</a></li>
-      <li><a href="le-refuge.html">Le refuge</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="mentions-legales.html">Mentions légales</a></li>
-    </ul>
-  </nav>
-  <p>© 2027 Les Grands Prés — association loi 1901</p>
-</footer>
+<footer class="pied">
+    <p class="pied__nom">
+      <img src="medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="animaux.html">Les animaux</a></li>
+        <li><a href="le-refuge.html">Le refuge</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
 </body>
 </html>
