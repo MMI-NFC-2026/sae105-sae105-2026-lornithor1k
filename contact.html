@@ -27,7 +27,58 @@
 </header>
 
   <main>
-    <!-- le contenu propre à la page -->
+<main>
+  <nav aria-label="Fil d’Ariane">
+    <ol>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h1>Contact</h1>
+  <p>Une question sur un animal, une adoption, un don ? Écrivez-nous : nous répondons sous 48 heures. Pour un animal trouvé, appelez-nous directement.</p>
+
+  <form method="post">
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" name="nom" autocomplete="name" required>
+
+    <label for="courriel">Courriel</label>
+    <input type="email" id="courriel" name="courriel" autocomplete="email" required aria-describedby="aide-courriel">
+    <p id="aide-courriel">Pour vous répondre — jamais transmis.</p>
+
+    <label for="telephone">Téléphone (facultatif)</label>
+    <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+
+    <label for="objet">Objet</label>
+    <select id="objet" name="objet">
+      <option value="adoption">Adoption</option>
+      <option value="famille-accueil">Famille d’accueil</option>
+      <option value="don">Don</option>
+      <option value="animal-trouve">Animal trouvé</option>
+      <option value="autre">Autre</option>
+    </select>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" required></textarea>
+
+    <input type="checkbox" id="consentement" name="consentement" required>
+    <label for="consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+
+    <button type="submit">Envoyer le message</button>
+  </form>
+
+  <section>
+    <h2>Nous trouver</h2>
+    <p>2 chemin des Grands Prés, 25550 Bavans</p>
+    <p>accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p><a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a></p>
+    <p><a href="tel:+33353010022">03 53 01 00 22</a></p>
+    <figure>
+      <img src="medias/plan-acces.webp" alt="Plan d’accès au refuge, chemin des Grands Prés à Bavans" width="800" height="600" loading="lazy">
+      <figcaption><a href="https://www.openstreetmap.org/search?query=Bavans">Voir le plan sur OpenStreetMap</a></figcaption>
+    </figure>
+  </section>
+</main>
   </main>
 
 <footer>
