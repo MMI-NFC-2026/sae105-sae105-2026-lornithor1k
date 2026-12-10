@@ -855,6 +855,24 @@ main > .cartes {
   font-weight: 700;
 }
 
+/* --- Parrainage (demande du client, ticket #1) : un encart pêche -------- */
+.parrainage {
+  margin: 0 var(--gouttiere) var(--espace-xl);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-carte);
+  background-color: var(--surface-alterne);
+}
+
+/* Les marges restent vers le bas : c'est le paragraphe qui écarte le h3 */
+.parrainage p {
+  margin-bottom: var(--espace-l);
+}
+
+.parrainage > :last-child {
+  margin-bottom: 0;
+}
+
+
 /* --- Compteur de résultats ---------------------------------------------- */
 .compteur {
   font-weight: 700;

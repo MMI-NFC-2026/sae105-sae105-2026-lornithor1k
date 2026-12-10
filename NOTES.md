@@ -17,6 +17,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Le formulaire de contact : chaque champ a son `label` relié par `for`/`id`, avec les bons `type`, `autocomplete` et `required` ; le texte d’aide du courriel est relié par `aria-describedby`.
 - Ce qui n’a pas marché : j’ai d’abord rangé mes pages dans un dossier `corps/`, ce qui cassait tous les chemins vers `css/` et `medias/` ; je les ai remises à la racine. Je me suis aussi perdu en ajoutant `aria-current` (j’ai créé des liens en double au lieu de modifier le lien existant), et en collant un `main` à l’intérieur d’un autre `main` sur 6 pages. Ces erreurs ont été corrigées (voir « L’IA »).
 - Résultat : 0 erreur au validateur du W3C sur les 7 pages.
+- Demande du client (ticket n° 1, jeudi) : bloc « Parrainer Hector » ajouté sur la fiche d’Hector après « Son foyer idéal » (titre, texte, liste de ce que paie le parrainage, bouton vers le contact), et objet « Parrainage » ajouté au formulaire de contact. Traité dans le site et dans la maquette, commit avec « closes #1 ».
 
 ## Le CSS
 
@@ -67,8 +68,9 @@ J’ai utilisé Claude (Anthropic) pendant tout le projet. Voici ce qu’il a fa
 - Corrections : menu réécrit sur les 7 pages après mes doublons d’`aria-current`, `main` en double supprimé sur 6 pages, coquilles dans les `title`, `alt` réécrits d’après les vraies photos.
 - Vérifications : passage des pages au validateur du W3C, captures d’écran pour comparer avec la maquette.
 - Médias : conversion des photos en AVIF, compression et recadrage de la vidéo et de son image de couverture, récupération des polices en `woff2`, icônes SVG (Lucide), et dessin des 4 logos des partenaires (partenaires fictifs).
+- Ticket n° 1 : l’IA a ajouté le bloc de parrainage (HTML et CSS) et l’objet « Parrainage » du formulaire, dans le site et dans la maquette.
 - CSS : par manque de temps en fin de projet, l’IA a ajouté les classes BEM dans le HTML et écrit le CSS de tous les autres blocs (pied de page, boutons, cartes, défi, étapes, formulaires…).
-- Maquette Figma : lecture des variables pour le CSS, puis mise à jour de la page « Le refuge » (vidéo et logos).
+- Maquette Figma : lecture des variables pour le CSS, puis mise à jour de la page « Le refuge » (vidéo et logos) et de la fiche d’Hector et du contact pour le ticket n° 1.
 - Ces notes ont été rédigées par l’IA à partir de notre travail, puis relues par moi.
 
 **Ce que j’ai corrigé ou décidé**
