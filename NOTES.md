@@ -34,6 +34,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Cartes inclinées qui se redressent : chaque carte animal est tournée de -1,5° (une sur deux à +1,5°, avec `:nth-child(even)`), et revient droite au survol ou quand son lien reçoit le focus au clavier (`:focus-within`), avec une `transition` sur `transform`.
 - Étapes numérotées par compteurs : `counter-reset` sur la liste, `counter-increment` sur chaque étape, et le numéro est affiché par `content: counter(etape)` dans un `::before` en forme de pastille jaune, légèrement penchée. Les chiffres ne sont donc pas écrits dans le HTML.
 - Les deux animations utilisent la variable `--duree-mouvement`, qui passe à `0s` avec `prefers-reduced-motion`.
+- Le piège d’accessibilité : quand on enlève les puces ou les numéros d’une liste (`list-style: none`), Safari et VoiceOver ne l’annoncent plus comme une liste. J’ai ajouté `role="list"` sur les listes concernées (étapes, cartes, coches). Le validateur affiche une simple information (« rôle inutile »), pas une erreur : c’est voulu.
 
 ## L’accessibilité
 
@@ -53,8 +54,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le JavaScript
 
-- Aucun JavaScript sur le site : tout ce qui est interactif marche sans. Le menu utilise `popover` (ouverture, fermeture avec Échap, retour du focus gérés par le navigateur), et les filtres sont un vrai formulaire envoyé par l’adresse de la page.
-- J’avais pensé ajouter la lightbox du TP 5 de R112 sur les galeries des fiches, mais je n’ai pas eu le temps.
+- Un seul script, `js/script.js`, chargé en `type="module"` sur l’accueil : le carrousel des cartes « Ils cherchent un foyer », repris du TP 3 de R112.
+- Sans JavaScript, le carrousel marche déjà : la liste défile à l’horizontale (`overflow-x: auto`) et s’arrête sur chaque carte (`scroll-snap-type`). Le JS ne fait qu’ajouter les boutons « précédent » et « suivant » (`addEventListener` + `scrollBy`).
+- La largeur d’un défilement n’est pas écrite en dur : elle est calculée à partir de la largeur de la première carte (`clientWidth`), plus l’espace entre deux cartes.
+- Accessibilité : les boutons ont un `aria-label` (« Animal précédent », « Animal suivant ») ; la liste a un nom (`aria-label`) et peut recevoir le focus (`tabindex="0"`), pour défiler aussi au clavier avec les flèches ; si l’utilisateur a demandé moins d’animations (`prefers-reduced-motion`), le défilement est immédiat au lieu d’être animé.
+- Le reste reste sans JavaScript : le menu utilise `popover`, et les filtres sont un vrai formulaire envoyé par l’adresse de la page.
+- Le carrousel a été écrit , en reprenant la logique des TP ; il est aussi reporté dans la maquette (cartes côte à côte, boutons en dessous).
 
 ## L’IA
 
@@ -62,15 +67,15 @@ J’ai utilisé Claude (Anthropic) pendant tout le projet. Voici ce qu’il a fa
 
 **Ce que j’ai fait, guidé par l’IA**
 - Le HTML des 7 pages : l’IA m’expliquait chaque balise et me donnait le code section par section ; je l’intégrais moi-même, puis elle vérifiait mes fichiers.
+- Carrousel de l’accueil : l’IA ma guidé sur le HTML, le CSS et le JavaScript, à partir de mon TP 3 de R112, et je l'ai reporté dans la maquette.
+- Ticket n° 1 : Ajouté le bloc de parrainage (HTML et CSS) et l’objet « Parrainage » du formulaire, dans le site et dans la maquette.
 - Le début du CSS : les variables, les bases, l’en-tête et le menu.
 
 **Ce que l’IA a fait directement dans mes fichiers**
 - Corrections : menu réécrit sur les 7 pages après mes doublons d’`aria-current`, `main` en double supprimé sur 6 pages, coquilles dans les `title`, `alt` réécrits d’après les vraies photos.
 - Vérifications : passage des pages au validateur du W3C, captures d’écran pour comparer avec la maquette.
 - Médias : conversion des photos en AVIF, compression et recadrage de la vidéo et de son image de couverture, récupération des polices en `woff2`, icônes SVG (Lucide), et dessin des 4 logos des partenaires (partenaires fictifs).
-- Ticket n° 1 : l’IA a ajouté le bloc de parrainage (HTML et CSS) et l’objet « Parrainage » du formulaire, dans le site et dans la maquette.
 - CSS : par manque de temps en fin de projet, l’IA a ajouté les classes BEM dans le HTML et écrit le CSS de tous les autres blocs (pied de page, boutons, cartes, défi, étapes, formulaires…).
-- Maquette Figma : lecture des variables pour le CSS, puis mise à jour de la page « Le refuge » (vidéo et logos) et de la fiche d’Hector et du contact pour le ticket n° 1.
 - Ces notes ont été rédigées par l’IA à partir de notre travail, puis relues par moi.
 
 **Ce que j’ai corrigé ou décidé**

@@ -495,6 +495,69 @@ main > .cartes {
   padding-inline: var(--gouttiere);
 }
 
+/* --- Carrousel des cartes de l'accueil (TP 3 de R112) ------------------- */
+/* La liste de cartes passe en ligne et défile à l'horizontale */
+.carrousel__piste {
+  flex-direction: row;
+  gap: var(--espace-m);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gouttiere);
+  /* Marges négatives : le carrousel va jusqu'aux bords de l'écran */
+  margin: 0 calc(-1 * var(--gouttiere)) var(--espace-m);
+  /* Un peu de place en haut et en bas pour les cartes inclinées */
+  padding: var(--espace-m) var(--gouttiere);
+}
+
+.carrousel__piste > li {
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+
+.carrousel__controles {
+  display: flex;
+  justify-content: center;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-l);
+}
+
+.carrousel__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 2px solid var(--texte);
+  border-radius: var(--rayon-pilule);
+  background-color: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  transition: background-color var(--duree), color var(--duree);
+}
+
+/* La flèche : la même icône que les boutons, retournée pour « précédent » */
+.carrousel__bouton::before {
+  content: "";
+  width: 1.25rem;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask-image: url("../medias/icone-fleche.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.carrousel__bouton--precedent::before {
+  transform: rotate(180deg);
+}
+
+.carrousel__bouton:hover {
+  background-color: var(--texte);
+  color: var(--texte-inverse);
+}
+
+
 /* --- Carte animal — DÉFI : inclinée, elle se redresse au survol ---------- */
 .carte {
   overflow: hidden;

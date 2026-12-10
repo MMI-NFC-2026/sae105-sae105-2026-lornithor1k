@@ -6,6 +6,7 @@
   <title>Les Grands Prés — Refuge animalier à Bavans</title>
   <meta name="description" content="Chiens, chats, lapins : le refuge des Grands Prés, à Bavans, cherche des familles pour ses animaux.">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/script.js"></script>
 </head>
 <body>
   <header class="entete">
@@ -43,7 +44,8 @@
   <h2>Ils cherchent un foyer</h2>
   <p>Des animaux de tous âges et de tous caractères. Les bénévoles les connaissent bien : demandez-leur conseil.</p>
 
-  <ul class="cartes">
+  <div class="carrousel">
+  <ul class="cartes carrousel__piste" role="list" aria-label="Animaux qui cherchent un foyer" tabindex="0">
     <li>
       <article class="carte">
         <img class="carte__image" src="medias/item-1-gaia.avif" alt="Gaïa, une chienne croisée berger au regard doux" width="800" height="533" loading="lazy">
@@ -72,12 +74,17 @@
       </article>
     </li>
   </ul>
+  <div class="carrousel__controles">
+    <button class="carrousel__bouton carrousel__bouton--precedent" type="button" aria-label="Animal précédent"></button>
+    <button class="carrousel__bouton carrousel__bouton--suivant" type="button" aria-label="Animal suivant"></button>
+  </div>
+  </div>
 
   <p><a class="bouton bouton--contour" href="animaux.html">Les 6 animaux à l’adoption</a></p>
 </section>
   <section class="section etapes">
   <h2>Adopter, comment ça se passe ?</h2>
-  <ol class="etapes__liste">
+  <ol class="etapes__liste" role="list">
     <li class="etapes__etape">
       <h3>Vous rencontrez l’animal</h3>
       <p>Au refuge, aux heures d’ouverture, autant de fois qu’il le faut.</p>
