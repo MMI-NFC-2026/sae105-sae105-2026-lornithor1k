@@ -1,3 +1,7 @@
+// Interactions du site Les Grands Prés
+// - Carrousel des cartes : index.html
+// - Visionneuse de photos : gaia.html, hector.html
+
 // *** CARROUSEL des cartes de l'accueil (repris du TP 3 de R112) ***
 const carrousel = document.querySelector(".carrousel__piste");
 const boutonPrecedent = document.querySelector(".carrousel__bouton--precedent");
