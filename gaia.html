@@ -6,6 +6,7 @@
   <title>Gaïa, chienne à l’adoption — Les Grands Prés</title>
   <meta name="description" content="Gaïa, croisée berger de 4 ans, douce et un peu timide, cherche une famille calme.">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/script.js"></script>
 </head>
 <body>
   <header class="entete">
@@ -45,7 +46,9 @@
   <p class="chapo">Une croisée berger de quatre ans, douce et un peu timide au premier abord. Il lui faut deux rencontres pour vous adopter ; après, elle ne vous quitte plus.</p>
 
   <figure class="illustration">
+    <a class="agrandir" href="medias/item-1-gaia.avif">
     <img src="medias/item-1-gaia.avif" alt="Gaïa, une chienne croisée berger au regard doux" width="800" height="533">
+    </a>
     <figcaption>Gaïa adore les longues balades dans le pré du refuge.</figcaption>
   </figure>
 
@@ -84,11 +87,15 @@
   <section class="section galerie">
     <h2>En images</h2>
     <figure class="galerie__image">
-      <img src="medias/fiche-1-galerie-1.avif" alt="Deux chiens derrière un portail, les pattes posées sur la grille" width="800" height="519" loading="lazy">
-    </figure>
-    <figure class="galerie__image">
-      <img src="medias/fiche-1-galerie-2.avif" alt="Un chiot qui regarde depuis l’entrée de sa niche" width="800" height="603" loading="lazy">
-    </figure>
+  <a class="agrandir" href="medias/fiche-1-galerie-1.avif">
+    <img src="medias/fiche-1-galerie-1.avif" alt="Deux chiens derrière un portail, les pattes posées sur la grille" width="800" height="519" loading="lazy">
+  </a>
+</figure>
+<figure class="galerie__image">
+  <a class="agrandir" href="medias/fiche-1-galerie-2.avif">
+    <img src="medias/fiche-1-galerie-2.avif" alt="Un chiot qui regarde depuis l’entrée de sa niche" width="800" height="603" loading="lazy">
+  </a>
+</figure>
   </section>
 
   <section class="section">
@@ -105,6 +112,17 @@
       </li>
     </ul>
   </section>
+  <dialog class="visionneuse" aria-label="Photo en grand">
+  <figure class="visionneuse__figure">
+    <img class="visionneuse__image" src="medias/item-1-gaia.avif" alt="">
+    <figcaption class="visionneuse__legende"></figcaption>
+  </figure>
+  <div class="visionneuse__boutons">
+    <button class="visionneuse__bouton visionneuse__bouton--precedent" type="button" aria-label="Photo précédente"></button>
+    <button class="visionneuse__bouton visionneuse__bouton--suivant" type="button" aria-label="Photo suivante"></button>
+    <button class="visionneuse__bouton visionneuse__bouton--fermer" type="button" aria-label="Fermer et revenir à la fiche"></button>
+  </div>
+</dialog>
 </main>
 
   <footer class="pied">
