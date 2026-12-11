@@ -941,7 +941,120 @@ main > .cartes {
   font-weight: 700;
 }
 
+/* --- Visionneuse de photos (ticket #3 : gaia.html, hector.html) ---------- */
+/* Les photos cliquables : le curseur loupe montre qu'on peut agrandir */
+.agrandir {
+  display: block;
+  border-radius: var(--rayon-carte);
+  cursor: zoom-in;
+}
 
+/* La fenêtre prend tout l'écran, sur fond sombre */
+.visionneuse {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--espace-l) var(--gouttiere);
+  border: 0;
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+/* Ouverte : photo, légende et boutons empilés et centrés */
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espace-l);
+  animation: visionneuse-entree var(--duree-mouvement) ease-out;
+}
+
+@keyframes visionneuse-entree {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* La page derrière ne défile plus tant que la photo est ouverte */
+html:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+
+.visionneuse__figure {
+  margin: 0;
+}
+
+.visionneuse__image {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: var(--rayon-carte);
+}
+
+.visionneuse__legende {
+  padding-top: var(--espace-s);
+  text-align: center;
+}
+
+/* Pas de légende pour cette photo : on n'affiche rien */
+.visionneuse__legende:empty {
+  display: none;
+}
+
+.visionneuse__boutons {
+  display: flex;
+  justify-content: center;
+  gap: var(--espace-m);
+}
+
+.visionneuse__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 2px solid var(--texte-inverse);
+  border-radius: var(--rayon-pilule);
+  background-color: transparent;
+  color: var(--texte-inverse);
+  cursor: pointer;
+  transition: background-color var(--duree), color var(--duree);
+}
+
+.visionneuse__bouton:hover {
+  background-color: var(--texte-inverse);
+  color: var(--texte);
+}
+
+/* Les icônes : flèche (retournée pour « précédent ») et croix */
+.visionneuse__bouton::before {
+  content: "";
+  width: 1.25rem;
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask-image: url("../medias/icone-fleche.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.visionneuse__bouton--precedent::before {
+  transform: rotate(180deg);
+}
+
+.visionneuse__bouton--fermer::before {
+  mask-image: url("../medias/icone-fermer.svg");
+}
+
+/* Sur fond sombre, le focus passe au jaune (comme le pied de page) */
+.visionneuse :focus-visible {
+  outline-color: var(--mise-en-avant);
+}
 /* 4. Utilitaires
    -------------------------------------------------------------------------- */
 /* Aucun pour l'instant : tout passe par les blocs. */
