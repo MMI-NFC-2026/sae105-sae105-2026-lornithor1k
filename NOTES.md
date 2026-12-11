@@ -74,17 +74,21 @@ J’ai utilisé Claude (Anthropic) pendant tout le projet. Voici ce qu’il a fa
 - Ticket n° 1 : Ajouté le bloc de parrainage (HTML et CSS) et l’objet « Parrainage » du formulaire, dans le site et dans la maquette.
 - Le début du CSS : les variables, les bases, l’en-tête et le menu.
 - Ticket n° 2 (visionneuse) : cette fois, c’est moi qui ai écrit le HTML, le CSS et le JavaScript, guidé étape par étape par l’IA, qui m’expliquait le code et vérifiait chaque étape (validateur, tests dans un navigateur). J’ai fait l’écran de la maquette ; l’IA l’a ensuite corrigé (éléments rangés dans l’écran, variables de couleur, 3ᵉ bouton).
+-Page 404 
 
 **Ce que l’IA a fait directement dans mes fichiers**
 - Corrections : menu réécrit sur les 7 pages après mes doublons d’`aria-current`, `main` en double supprimé sur 6 pages, coquilles dans les `title`, `alt` réécrits d’après les vraies photos.
 - Vérifications : passage des pages au validateur du W3C, captures d’écran pour comparer avec la maquette.
 - Médias : conversion des photos en AVIF, compression et recadrage de la vidéo et de son image de couverture, récupération des polices en `woff2`, icônes SVG (Lucide), et dessin des 4 logos des partenaires (partenaires fictifs).
 - CSS : par manque de temps en fin de projet, l’IA a ajouté les classes BEM dans le HTML et écrit le CSS de tous les autres blocs (pied de page, boutons, cartes, défi, étapes, formulaires…).
+-Rédaction des notes explicativent dans le code 
 - Ces notes ont été rédigées par l’IA à partir de notre travail, puis relues par moi.
+
 
 **Ce que j’ai corrigé ou décidé**
 - Les logos que j’avais trouvés sur Internet venaient de vrais commerces ou d’une banque d’images avec filigrane : l’IA m’a expliqué qu’on ne pouvait pas les utiliser, et on les a remplacés par des logos inventés.
 - J’ai choisi la vidéo sur Pexels et validé le recadrage en 4:5.
+-Vérification du code et des intéractions 
 
 **Ce que j’en retiens**
 - L’ordre de travail : d’abord le HTML sémantique de toutes les pages, puis le CSS composant par composant.
