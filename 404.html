@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable — Les Grands Prés</title>
+  <meta name="description" content="Cette page n’existe pas ou a été déplacée. Retrouvez les animaux du refuge des Grands Prés.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+ <header class="entete">
+    <a class="entete__logo" href="/">
+      <img src="/medias/logo.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </a>
+
+    <button class="entete__burger" type="button" popovertarget="menu">
+      <img src="/medias/icone-menu.svg" alt="Menu" width="24" height="24">
+    </button>
+
+    <nav class="menu" id="menu" popover aria-label="Menu principal">
+      <button class="menu__fermer" type="button" popovertarget="menu" popovertargetaction="hide">
+        <img src="/medias/icone-fermer.svg" alt="Fermer le menu" width="24" height="24">
+      </button>
+      <ul class="menu__liste">
+        <li><a href="/animaux.html">Les animaux</a></li>
+        <li><a href="/le-refuge.html">Le refuge</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+  <nav class="ariane" aria-label="Fil d’Ariane">
+    <ol class="ariane__liste">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/404.html" aria-current="page">Page introuvable</a></li>
+    </ol>
+  </nav>
+
+  <p class="etiquette">Erreur 404</p>
+  <h1>Oups, cette page a filé&#8239;!</h1>
+  <p class="chapo">Comme certains de nos pensionnaires, cette page s’est faufilée par un trou de la clôture. Pas de panique&#8239;: on vous aide à retrouver votre chemin.</p>
+
+  <form class="formulaire recherche" role="search" action="https://duckduckgo.com/" method="get">
+    <label for="recherche">Rechercher un animal ou une page</label>
+    <input type="search" id="recherche" name="q" placeholder="ex. Gaïa, horaires…">
+    <input type="hidden" name="sites" value="sae-105.imon-granger.fr">
+    <button class="bouton" type="submit">Rechercher</button>
+  </form>
+
+  <section class="section">
+    <h2>Ou repartez d’ici</h2>
+    <p><a class="bouton bouton--contour" href="/">Revenir à l’accueil</a></p>
+    <p><a class="bouton" href="/animaux.html">Voir les animaux</a></p>
+    <p><a href="/contact.html">Une question&#8239;? Contactez-nous</a></p>
+  </section>
+</main>
+
+  <footer class="pied">
+    <p class="pied__nom">
+      <img src="/medias/logo-jaune.svg" alt="" width="24" height="24">
+      Les Grands Prés
+    </p>
+    <p class="pied__sous-titre">Refuge animalier</p>
+    <p class="pied__texte">2 chemin des Grands Prés, 25550 Bavans</p>
+    <p class="pied__texte">accueil du public mercredi et samedi 14 h – 18 h · dimanche 10 h – 12 h</p>
+    <p class="pied__contact">
+      <img src="/medias/icone-courriel.svg" alt="Courriel :" width="20" height="20">
+      <a href="mailto:adoption@refuge-lesgrandspres.fr">adoption@refuge-lesgrandspres.fr</a>
+    </p>
+    <p class="pied__contact">
+      <img src="/medias/icone-telephone.svg" alt="Téléphone :" width="20" height="20">
+      <a href="tel:+33353010022">03 53 01 00 22</a>
+    </p>
+    <nav class="pied__nav" aria-label="Liens du pied de page">
+      <ul class="pied__liens">
+        <li><a href="/animaux.html">Les animaux</a></li>
+        <li><a href="/le-refuge.html">Le refuge</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="pied__copyright">© 2027 Les Grands Prés — association loi 1901</p>
+  </footer>
+</body>
+</html>

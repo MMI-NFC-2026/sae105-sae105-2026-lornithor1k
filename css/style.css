@@ -1055,6 +1055,15 @@ html:has(.visionneuse[open]) {
 .visionneuse :focus-visible {
   outline-color: var(--mise-en-avant);
 }
+/* --- Recherche de la page 404 : un encart pêche --------------------------- */
+.recherche {
+  margin: 0 var(--gouttiere) var(--espace-xl);
+  padding: var(--espace-l);
+  border-radius: var(--rayon-carte);
+  background-color: var(--surface-alterne);
+}
+
+
 /* 4. Utilitaires
    -------------------------------------------------------------------------- */
 /* Aucun pour l'instant : tout passe par les blocs. */
