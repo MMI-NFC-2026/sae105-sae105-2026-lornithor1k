@@ -60,6 +60,9 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Accessibilité : les boutons ont un `aria-label` (« Animal précédent », « Animal suivant ») ; la liste a un nom (`aria-label`) et peut recevoir le focus (`tabindex="0"`), pour défiler aussi au clavier avec les flèches ; si l’utilisateur a demandé moins d’animations (`prefers-reduced-motion`), le défilement est immédiat au lieu d’être animé.
 - Le reste reste sans JavaScript : le menu utilise `popover`, et les filtres sont un vrai formulaire envoyé par l’adresse de la page.
 - Le carrousel a été écrit , en reprenant la logique des TP ; il est aussi reporté dans la maquette (cartes côte à côte, boutons en dessous).
+- Visionneuse de photos (ticket n° 3, gaia.html et hector.html) : reprise de la lightbox du TP 5 de R112 avec `<dialog>`, `showModal()` et `close()`, plus des boutons « photo précédente », « photo suivante » et « fermer », et la légende sous la photo quand elle en a une.
+- Chaque photo est dans un lien vers l’image : au clavier, on l’ouvre avec Entrée ; sans JavaScript, le lien ouvre quand même la photo. Avec JavaScript, `preventDefault()` remplace ce comportement par la visionneuse. À la fermeture, `<dialog>` rend le focus à la photo cliquée.
+- Le passage en boucle (après la dernière photo, on revient à la première) utilise le modulo `%`.
 
 ## L’IA
 
@@ -70,6 +73,7 @@ J’ai utilisé Claude (Anthropic) pendant tout le projet. Voici ce qu’il a fa
 - Carrousel de l’accueil : l’IA ma guidé sur le HTML, le CSS et le JavaScript, à partir de mon TP 3 de R112, et je l'ai reporté dans la maquette.
 - Ticket n° 1 : Ajouté le bloc de parrainage (HTML et CSS) et l’objet « Parrainage » du formulaire, dans le site et dans la maquette.
 - Le début du CSS : les variables, les bases, l’en-tête et le menu.
+- Ticket n° 2 (visionneuse) : cette fois, c’est moi qui ai écrit le HTML, le CSS et le JavaScript, guidé étape par étape par l’IA, qui m’expliquait le code et vérifiait chaque étape (validateur, tests dans un navigateur). J’ai fait l’écran de la maquette ; l’IA l’a ensuite corrigé (éléments rangés dans l’écran, variables de couleur, 3ᵉ bouton).
 
 **Ce que l’IA a fait directement dans mes fichiers**
 - Corrections : menu réécrit sur les 7 pages après mes doublons d’`aria-current`, `main` en double supprimé sur 6 pages, coquilles dans les `title`, `alt` réécrits d’après les vraies photos.
